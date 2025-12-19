@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WALEED-AI-ULTIMATE (V500M LIVE)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { background-color: #000; color: #d1d5db; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: 'Inter', sans-serif; }
+        .monitor-frame { background: #0D0D15; border: 8px solid #ffaa00; border-radius: 45px; box-shadow: 0 0 100px rgba(255, 170, 0, 0.8); width: 95vw; max-width: 1200px; padding: 20px; }
+        .neon-button { background: #1f2937; border: 2px solid #ffcc00; transition: 0.3s; cursor: pointer; text-align: left; width: 100%; margin-bottom: 10px; padding: 15px; border-radius: 12px; }
+        .neon-button:hover { background: #374151; box-shadow: 0 0 30px #ffd700; }
+        .active-supreme { background: linear-gradient(145deg, #6b4c00, #402f00) !important; color: #ffd700 !important; border-color: #ffd700 !important; box-shadow: 0 0 40px #ffd700 !important; }
+        .console-box { background: #000; border: 1px solid #ffaa00; font-family: monospace; height: 150px; overflow-y: auto; padding: 10px; font-size: 12px; color: #00ff00; }
+        textarea { background: #111; border: 1px solid #333; color: #fff; width: 100%; padding: 15px; border-radius: 10px; outline: none; }
+        textarea:focus { border-color: #ffaa00; }
+    </style>
+</head>
+<body>
+
+<div class="monitor-frame">
+    <h1 class="text-3xl font-black text-yellow-500 mb-4 uppercase">Waleed AI: Supreme Power (V500M)</h1>
+    
+    <div class="flex flex-col lg:flex-row gap-6">
+        <div class="w-full lg:w-1/3">
+            <button id="btn1" onclick="switchMode('master', this)" class="neon-button active-supreme">
+                <i class="fas fa-crown"></i> 1000-Memory Ghulam
+            </button>
+            <button id="btn2" onclick="switchMode('generator', this)" class="neon-button">
+                <i class="fas fa-magic"></i> Cosmic App Builder
+            </button>
+            <button id="btn3" onclick="switchMode('trading', this)" class="neon-button">
+                <i class="fas fa-chart-line"></i> Akhand Trading Core
+            </button>
+            <button id="btn4" onclick="switchMode('settings', this)" class="neon-button">
+                <i class="fas fa-cogs"></i> 1 Cr. Setting Core
+            </button>
+        </div>
+
+        <div class="w-full lg:w-2/3 bg-gray-900 p-6 rounded-3xl border border-yellow-800">
+            <h2 id="module-title" class="text-xl font-bold text-yellow-400 mb-4 uppercase">Mode: 1000-Memory Ghulam</h2>
+            <textarea id="main-input" rows="4" placeholder="Malik, yahan aadesh likhein..."></textarea>
+            
+            <button onclick="runCommand()" class="w-full mt-4 bg-yellow-600 hover:bg-yellow-500 text-black font-bold py-3 rounded-lg uppercase transition-all">
+                Aadesh Lagu Karein (50 Cr Power)
+            </button>
+
+            <div class="mt-6">
+                <p class="text-xs text-yellow-600 mb-1 font-bold uppercase">System Console Log:</p>
+                <div id="console" class="console-box">
+                    [SYSTEM] Power Core Initialized...<br>
+                    [AUTH] Malik Waleed Identity Verified.<br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // LIVE ENGINE - Ye buttons ko block nahi hone dega
+    function switchMode(mode, btn) {
+        // Sab buttons se active class hatao
+        const buttons = document.querySelectorAll('.neon-button');
+        buttons.forEach(b => b.classList.remove('active-supreme'));
+        
+        // Clicked button ko active karo
+        btn.classList.add('active-supreme');
+        
+        // Title badlo
+        const title = document.getElementById('module-title');
+        title.innerText = "Mode: " + (mode === 'master' ? "1000-Memory Ghulam" : mode.toUpperCase());
+        
+        addToConsole("Switched to " + mode + " mode.");
+    }
+
+    function runCommand() {
+        const input = document.getElementById('main-input').value;
+        if(!input) {
+            addToConsole("ERROR: Khali aadesh mat bhejiye Malik!");
+            return;
+        }
+
+        addToConsole("INJECTING: 50 Crore Power Scandal Protocol...");
+        
+        setTimeout(() => {
+            addToConsole("SUCCESS: 1000-Memory Task Completed.");
+            alert("Ji Malik! Aadesh poora hua.");
+        }, 1000);
+    }
+
+    function addToConsole(msg) {
+        const consoleDiv = document.getElementById('console');
+        const time = new Date().toLocaleTimeString();
+        consoleDiv.innerHTML += `[${time}] > ${msg}<br>`;
+        consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
